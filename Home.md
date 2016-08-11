@@ -70,55 +70,55 @@ Add a post build action with:
 
 The report will be generated after every  test build execution.
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_44_17-Cucumber-JVM%20Html%20Reports%20(no%2030)%20-%20Features%20Overview.png|alt=Cucumber report results]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_44_17-Cucumber-JVM%20Html%20Reports%20(no%2030)%20-%20Features%20Overview.png|alt=Cucumber report results]]
 
 Add subsequent jobs, after the success execution of the main job which have not issues in the build process is time to create a job that will scan the code in order to check if there are some break to the ~~java~~ code standards.
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_23-New%20Item%20%5BJenkins%5D.png|alt=Sonar project]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_23-New%20Item%20%5BJenkins%5D.png|alt=Sonar project]]
 
 First configure the **build trigger** to execute the job after the **api code** execution and then prepare the **Build environment** to the sonar scanner task could begin.
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_50_50-api%20sonar%20Config%20%5BJenkins%5D.png|alt=Sonar environment settings]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_50_50-api%20sonar%20Config%20%5BJenkins%5D.png|alt=Sonar environment settings]]
 
 Add a build step in order to execute the sonarQube scanner,but  before should ensure that the **sonar-project.properties** file exists in the project root path.
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_36-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step ]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_36-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step ]]
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_49-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step parameters ]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_49-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step parameters ]]
 
 note after save the job that:
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_57_39-api%20sonar%20%5BJenkins%5D.png|alt=SonarQube step parameters ]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_57_39-api%20sonar%20%5BJenkins%5D.png|alt=SonarQube step parameters ]]
 
 **The rest of jobs follows almost the same configurations.**
 
 ###The pipeline
 The delivery pipeline, This plugin visualize Delivery Pipelines (Jobs with upstream/downstream dependencies), so let's to configure the pipeline, in the Jenkins dashboard page:
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_03_27-api%20pivotal%20%5BJenkins%5D.png|alt=Creating the pipeline]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_03_27-api%20pivotal%20%5BJenkins%5D.png|alt=Creating the pipeline]]
 
 Give a name to the pipeline and fill/check the next options, take in account that most of this parameters are optional:
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_04_58-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_05_18-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_04_58-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_05_18-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]]
 
 ###Tool & jenkins settings
 
 Jenkins system configuration section:
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_01_48-Configure%20System%20%5BJenkins%5D.png|alt=Jenkins-System settings ]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_01_48-Configure%20System%20%5BJenkins%5D.png|alt=Jenkins-System settings ]]
 
 Settings to use SonarQube 
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_02_28-Configure%20System%20%5BJenkins%5D.png|alt=SonarQube system settings]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_02_28-Configure%20System%20%5BJenkins%5D.png|alt=SonarQube system settings]]
 
 Jenkins global tool configuration section:
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_56_37-Program%20Manager.png|alt=global tool configuration]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_56_37-Program%20Manager.png|alt=global tool configuration]]
 
 Git settings[optional] & Gradle tool settings:
 
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_59-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_59-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]]
 
 SonarQube settings
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_59_24-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_59_24-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]]
 
 By: [Henrry Salinas](https://github.com/HenrrySalinasJala)
