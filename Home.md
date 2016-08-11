@@ -48,7 +48,7 @@ Add subsequent jobs, after the success execution of the main job which have not 
 
 Add build steps to copy the artifacts from the **api code** job and then execute the test through execution of a gradle command.
 
-*Add build step to copy artifacts from the ui code project*
+*Add build step to copy artifacts from the api code project*
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_53_00-api%20smoke%20Config%20%5BJenkins%5D.png|alt=add build step to copy artifacts from ui code project]]
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_53_16-api%20smoke%20Config%20%5BJenkins%5D.png|alt=parameters to copy artifacts from ui code project]]
