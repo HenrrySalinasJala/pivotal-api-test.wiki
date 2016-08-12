@@ -1,8 +1,8 @@
-## Create a basic continuous integration structure using jenkins in windows
+## Create a basic continuous integration structure using jenkins on Windows
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_39_01-api%20pivotal%20%5BJenkins%5D.png|alt=basic continuous integration structure]]
 
-The purpose of this example is show how to configure some jobs in jenkins in order to meet the required continuous integration activities, In fact configure the jobs properly as you will notice along this document is really easy, okay lets go with the required tools:
+The purpose of this example is to show how to configure some jobs on Jenkins in order to meet the required continuous integration activities, In fact, configuring the jobs properly as you will notice along this document is really easy, okay let’s go with the required tools:
 1. [Jenkins](https://jenkins.io/).
   1. [Copy Artifact Plugin](http://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin), Adds a build step to copy artifacts from another project
   2. [Delivery Pipeline Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Delivery+Pipeline+Plugin), This plugin visualize Delivery Pipelines (Jobs with upstream/downstream dependencies)
@@ -14,7 +14,7 @@ The purpose of this example is show how to configure some jobs in jenkins in ord
 4. Tool & jenkins settings
 
 ###Jenkins:
-There are two ways to run jenkins in our envirement, installing it as a service through its .msi file or launching its .war file through a console; in this example we will use the .war file that can be downloaded from the [jenkins web site](https://jenkins.io/).
+There are two ways to run jenkins on our envirement, installing it as a service through its .msi file or launching its .war file through a console; in this example we will use the .war file that can be downloaded from the [jenkins web site](https://jenkins.io/).
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2016_56_17-Jenkins.png|alt=jenkins download war file]]
 
 ###Jenkins job settings
@@ -22,7 +22,7 @@ On Jenkins dashboard create a new freestyle job, Jenkins->New Item:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_40_23-New%20Item%20%5BJenkins%5D.png|alt=create a new freestyle job]]
 
-Gradle works with some code in order to build it therefore we should specify the project source code, for that go to **Source Code Management** section and fill the required values:
+Gradle works with some code in order to build it. Therefore, we should specify the project source code, for that go to **Source Code Management** section and fill in the required values:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_47_05-api%20code%20Config%20%5BJenkins%5D.png|alt=specifying the source code]]
 
@@ -30,17 +30,17 @@ Avoid unstable builds are the first task in a continuous integration cycle, ther
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_47_57-api%20code%20Config%20%5BJenkins%5D.png|alt=invoke a gradle script]]
 
-Gradle has many task to build and check the code and execute test (run *gradle tasks* in a console to verify it), add ***CompileJava CompileTestJava*** just to build the source code and know if there are some issue with the build.
+Gradle has many task to build and check the code and execute the test (run *gradle tasks* in a console to verify it), add ***CompileJava CompileTestJava*** just to build the source code and know if there are some issue with the build.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_48_17-api%20code%20Config%20%5BJenkins%5D.png|alt=invoke a gradle script]]
 
-Add a **Post-build action**, after a success build verification the source code should be saved and used for the subsequent jobs, that is way the Copy Artifact Plugin was installed:
+Add a **Post-build action**, after a successful build verification, the source code should be saved and used for the subsequent jobs, that was the way in which the Copy Artifact Plugin was installed:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_48_54-api%20code%20Config%20%5BJenkins%5D.png|alt=archive artifacts]]
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_49_39-api%20code%20Config%20%5BJenkins%5D.png|alt=post build action parameters]]
 
-Add subsequent jobs, after the success execution of the main job which have not issues in the build process is time to create a job that will verify the basic functionality of our code through execution of a smoke test, for that purpose we should specify a build trigger to execute this job after the last job(**api code**).
+Add subsequent jobs, after the successful execution of the main job which have no issues in the build process; it is time to create a job that will verify the basic functionality of our code through execution of a smoke test, for that purpose we should specify a build trigger to execute this job after the last job(**api code**).
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_52_03-New%20Item%20%5BJenkins%5D.png|alt=creating a new job]]
 
@@ -56,12 +56,12 @@ Add build steps to copy the artifacts from the **api code** job and then execute
 *Add build step to execute windows batch command*
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_53_49-api%20smoke%20Config%20%5BJenkins%5D.png|alt=Add build step to execute windows batch command]]
 
-Here when you are specifying the command to launch the test, you need take care about the spaces between the parameters and the values in order to avoid a issue with the command execution.
+Here, when you are specifying the command to launch the test, you need to be careful with the spaces between the parameters and the values in order to avoid issues with the command execution.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_54_33-api%20smoke%20Config%20%5BJenkins%5D.png|alt=Add build step to execute windows batch command]]
 
 
-Depending of what kind of test framework are using (Cucumber,testNG, or other), the report plugin and its configurations steps possibly will change,in this case we are going to use Cucumber and have the next step for its report generation.
+Depending on what kind of test framework you are using (Cucumber,testNG, or other), the report plugin and its configurations steps will possibly change; in this case we are going to use Cucumber and perform the following step for its report generation.
 Add a post build action with:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_55_23-api%20smoke%20Config%20%5BJenkins%5D.png|alt=Adding a post build action in order to generate a cucumber report]]
@@ -72,31 +72,31 @@ The report will be generated after every  test build execution.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_44_17-Cucumber-JVM%20Html%20Reports%20(no%2030)%20-%20Features%20Overview.png|alt=Cucumber report results]]
 
-Add subsequent jobs, after the success execution of the main job which have not issues in the build process is time to create a job that will scan the code in order to check if there are some break to the ~~java~~ code standards.
+Add subsequent jobs, after the successful execution of the main job which had no issues in the build process, it is time to create a job that will scan the code in order to check if there are some breaches to the ~~java~~ code standards.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_23-New%20Item%20%5BJenkins%5D.png|alt=Sonar project]]
 
-First configure the **build trigger** to execute the job after the **api code** execution and then prepare the **Build environment** to the sonar scanner task could begin.
+First configure the **build trigger** to execute the job after the **api code** execution and then prepare the **Build environment** so that the sonar scanner task can begin.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2018_50_50-api%20sonar%20Config%20%5BJenkins%5D.png|alt=Sonar environment settings]]
 
-Add a build step in order to execute the sonarQube scanner,but  before should ensure that the **sonar-project.properties** file exists in the project root path.
+Add a build step in order to execute the sonarQube scanner,but  before doing that, you must make sure that the **sonar-project.properties** file exists in the project root path.
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_36-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step ]]
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_00_49-api%20sonar%20Config%20%5BJenkins%5D.png|alt=SonarQube step parameters ]]
 
-note after save the job that:
+Notice the following after saving the job:
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_57_39-api%20sonar%20%5BJenkins%5D.png|alt=SonarQube step parameters ]]
 
-**The rest of jobs follows almost the same configurations.**
+**The rest of the jobs follow almost the same configurations.**
 
 ###The pipeline
-The delivery pipeline, This plugin visualize Delivery Pipelines (Jobs with upstream/downstream dependencies), so let's to configure the pipeline, in the Jenkins dashboard page:
+The delivery pipeline, This plugin visualize Delivery Pipelines (Jobs with upstream/downstream dependencies), so let's to configure the pipeline, on the Jenkins dashboard page:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_03_27-api%20pivotal%20%5BJenkins%5D.png|alt=Creating the pipeline]]
 
-Give a name to the pipeline and fill/check the next options, take in account that most of this parameters are optional:
+Give a name to the pipeline and fill/check the following options, take in account that most of these parameters are optional:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_04_58-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]]
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2010_05_18-Edit%20View%20%5BJenkins%5D.png|alt=pipeline options]]
