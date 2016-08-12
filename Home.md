@@ -2,7 +2,10 @@
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_39_01-api%20pivotal%20%5BJenkins%5D.png|alt=basic continuous integration structure]]
 
-The purpose of this example is to show how to configure some jobs on Jenkins in order to meet the required continuous integration activities, In fact, configuring the jobs properly as you will notice along this document is really easy, okay let’s go with the required tools:
+The purpose of this example is to show how to configure some jobs on Jenkins in order to meet the required continuous integration activities, In fact, configuring the jobs properly as you will notice along this document is really easy.
+
+Required tools:
+
 1. [Jenkins](https://jenkins.io/).
   1. [Copy Artifact Plugin](http://wiki.jenkins-ci.org/display/JENKINS/Copy+Artifact+Plugin), Adds a build step to copy artifacts from another project
   2. [Delivery Pipeline Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Delivery+Pipeline+Plugin), This plugin visualize Delivery Pipelines (Jobs with upstream/downstream dependencies)
@@ -118,7 +121,6 @@ Git settings[optional] & Gradle tool settings:
 
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_58_59-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]]
 
-SonarQube settings
-[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_59_24-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]]
+SonarQube settings:
 
-By: [Henrry Salinas](https://github.com/HenrrySalinasJala)
+[[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-02%2009_59_24-Global%20Tool%20Configuration%20%5BJenkins%5D.png|alt=gradle setings]]
