@@ -20,6 +20,12 @@ Required tools:
 There are two ways to run jenkins on our envirement, installing it as a service through its .msi file or launching its .war file through a console; in this example we will use the .war file that can be downloaded from the [jenkins web site](https://jenkins.io/).
 [[https://github.com/HenrrySalinasJala/resources/blob/jenkins/jenkins/2016-08-11%2016_56_17-Jenkins.png|alt=jenkins download war file]]
 
+once downloaded launch Jenkins typing java -jar jenkins.war in a command line:
+
+```
+java -jar jenkins.war
+```
+
 ###Jenkins job settings
 On Jenkins dashboard create a new freestyle job, Jenkins->New Item:
 
